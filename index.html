@@ -1,0 +1,1487 @@
+html_code = '''<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAMADHAN PROGRAMER - Tumekuja Zanzibar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a2e 50%, #0a1a2e 100%);
+        }
+
+        .bg-animation canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ===== GLITCH TEXT EFFECT ===== */
+        .glitch {
+            font-family: 'Orbitron', sans-serif;
+            position: relative;
+            color: #fff;
+        }
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 #ff00ff;
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-1 2.5s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 #00ffff;
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-anim-1 {
+            0% { clip: rect(20px, 9999px, 15px, 0); }
+            20% { clip: rect(60px, 9999px, 70px, 0); }
+            40% { clip: rect(20px, 9999px, 50px, 0); }
+            60% { clip: rect(10px, 9999px, 80px, 0); }
+            80% { clip: rect(50px, 9999px, 20px, 0); }
+            100% { clip: rect(70px, 9999px, 90px, 0); }
+        }
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(10px, 9999px, 80px, 0); }
+            20% { clip: rect(80px, 9999px, 10px, 0); }
+            40% { clip: rect(30px, 9999px, 50px, 0);
+            }
+            60% { clip: rect(60px, 9999px, 20px, 0); }
+            80% { clip: rect(20px, 9999px, 60px, 0); }
+            100% { clip: rect(50px, 9999px, 30px, 0); }
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+        }
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: #00ffff;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00ffff, #ff00ff);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-links a:hover {
+            color: #00ffff;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 20px 50px;
+            position: relative;
+        }
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+        .hero-content h1 span {
+            color: #00ffff;
+            text-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+        }
+        .hero-content .subtitle {
+            font-size: 1.5rem;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+        .hero-content .location {
+            font-size: 1.2rem;
+            color: #ff00ff;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .cta-btn {
+            display: inline-block;
+            padding: 15px 50px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            color: #000;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 30px rgba(0, 255, 255, 0.4); }
+            50% { box-shadow: 0 0 50px rgba(0, 255, 255, 0.8); }
+        }
+        .cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 255, 255, 0.6);
+        }
+
+        /* ===== SECTION STYLES ===== */
+        section {
+            padding: 100px 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #00ffff;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 30px;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .stat-card {
+            background: rgba(0, 255, 255, 0.05);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .stat-card:hover {
+            transform: translateY(-10px);
+            background: rgba(0, 255, 255, 0.1);
+            box-shadow: 0 10px 40px rgba(0, 255, 255, 0.2);
+        }
+        .stat-card i {
+            font-size: 2.5rem;
+            color: #00ffff;
+            margin-bottom: 15px;
+        }
+        .stat-card h3 {
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+        .stat-card p {
+            color: #aaa;
+        }
+
+        /* ===== CURRICULUM SECTION ===== */
+        .curriculum-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .curriculum-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 40px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .curriculum-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 255, 0.03), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+            opacity: 0;
+        }
+        .curriculum-card:hover::before {
+            opacity: 1;
+        }
+        .curriculum-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 20px 60px rgba(0, 255, 255, 0.15);
+        }
+        .curriculum-card .icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .curriculum-card.html-card { border-top: 4px solid #e34c26; }
+        .curriculum-card.html-card .icon { color: #e34c26; }
+        .curriculum-card.css-card { border-top: 4px solid #264de4; }
+        .curriculum-card.css-card .icon { color: #264de4; }
+        .curriculum-card.js-card { border-top: 4px solid #f0db4f; }
+        .curriculum-card.js-card .icon { color: #f0db4f; }
+        .curriculum-card.react-card { border-top: 4px solid #61dafb; }
+        .curriculum-card.react-card .icon { color: #61dafb; }
+        .curriculum-card.git-card { border-top: 4px solid #f05032; }
+        .curriculum-card.git-card .icon { color: #f05032; }
+        .curriculum-card.responsive-card { border-top: 4px solid #00ff88; }
+        .curriculum-card.responsive-card .icon { color: #00ff88; }
+
+        .curriculum-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        .curriculum-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        .curriculum-card ul li {
+            padding: 8px 0;
+            color: #aaa;
+            position: relative;
+            padding-left: 25px;
+        }
+        .curriculum-card ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #00ffff;
+        }
+
+        /* ===== INSTRUCTORS SECTION ===== */
+        .instructors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+        .instructor-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 25px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s;
+            position: relative;
+        }
+        .instructor-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+        .instructor-card.ammar { border-top: 5px solid #ff6b6b; }
+        .instructor-card.arkam { border-top: 5px solid #4ecdc4; }
+        .instructor-card.khamis { border-top: 5px solid #ffe66d; }
+        .instructor-card.omar { border-top: 5px solid #a8e6cf; }
+        
+        .instructor-img {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: rgba(255, 255, 255, 0.2);
+        }
+        .instructor-info {
+            padding: 30px;
+        }
+        .instructor-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+        .instructor-info .role {
+            color: #00ffff;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .instructor-info p {
+            color: #aaa;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .instructor-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .skill-tag {
+            background: rgba(0, 255, 255, 0.1);
+            color: #00ffff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        /* ===== TIMELINE SECTION ===== */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, #00ffff, #ff00ff);
+        }
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 50px;
+        }
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 400px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            position: relative;
+        }
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #00ffff;
+            border-radius: 50%;
+            top: 30px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+        }
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            right: -60px;
+        }
+        .timeline-item:nth-child(even) .timeline-content::after {
+            left: -60px;
+        }
+        .timeline-week {
+            color: #00ffff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        .timeline-content h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        .timeline-content p {
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .feature-box {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-box:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 255, 255, 0.3);
+            box-shadow: 0 15px 40px rgba(0, 255, 255, 0.1);
+        }
+        .feature-box i {
+            font-size: 3rem;
+            color: #00ffff;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .feature-box h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        .feature-box p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials-container {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            padding: 20px 0;
+            scroll-snap-type: x mandatory;
+        }
+        .testimonial-card {
+            min-width: 350px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 25px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            scroll-snap-align: start;
+            transition: all 0.3s;
+        }
+        .testimonial-card:hover {
+            transform: scale(1.05);
+            border-color: rgba(0, 255, 255, 0.3);
+        }
+        .testimonial-card .stars {
+            color: #ffd700;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        .testimonial-card p {
+            color: #ccc;
+            font-style: italic;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .testimonial-author .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00ffff, #ff00ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #000;
+        }
+        .testimonial-author .name {
+            font-weight: 600;
+        }
+        .testimonial-author .role {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-section {
+            background: rgba(0, 255, 255, 0.03);
+            border-radius: 30px;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: #00ffff;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+        .contact-item:hover {
+            background: rgba(0, 255, 255, 0.05);
+            transform: translateX(10px);
+        }
+        .contact-item i {
+            font-size: 1.5rem;
+            color: #00ffff;
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .contact-item .label {
+            color: #888;
+            font-size: 0.9rem;
+        }
+        .contact-item .value {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            color: #fff;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            outline: none;
+            border-color: #00ffff;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+        }
+        .contact-form button {
+            padding: 18px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            border: none;
+            border-radius: 15px;
+            color: #000;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .contact-form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.4);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 60px 50px 30px;
+            border-top: 1px solid rgba(0, 255, 255, 0.1);
+        }
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+        }
+        .footer-brand h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: #00ffff;
+            margin-bottom: 20px;
+        }
+        .footer-brand p {
+            color: #888;
+            line-height: 1.7;
+        }
+        .footer-links h4 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        .footer-links ul {
+            list-style: none;
+        }
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        .footer-links ul li a {
+            color: #888;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links ul li a:hover {
+            color: #00ffff;
+        }
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .social-links a:hover {
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            color: #000;
+            transform: translateY(-5px);
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #666;
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; }
+            .timeline::before { left: 20px; }
+            .timeline-item, .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 50px;
+                padding-right: 0;
+            }
+            .timeline-item:nth-child(odd) .timeline-content::after,
+            .timeline-item:nth-child(even) .timeline-content::after {
+                left: -40px;
+            }
+            .footer-content { grid-template-columns: 1fr; }
+            nav { padding: 15px 20px; }
+            .nav-links { display: none; }
+            section { padding: 60px 20px; }
+        }
+
+        /* ===== PARTICLE EFFECT OVERLAY ===== */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #00ffff, #ff00ff);
+            border-radius: 5px;
+        }
+
+        /* ===== CODE PREVIEW SECTION ===== */
+        .code-preview {
+            background: #1e1e1e;
+            border-radius: 20px;
+            padding: 30px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            position: relative;
+        }
+        .code-preview .line-numbers {
+            color: #666;
+            margin-right: 20px;
+            user-select: none;
+        }
+        .code-preview .code-content {
+            color: #d4d4d4;
+        }
+        .code-preview .tag { color: #569cd6; }
+        .code-preview .attr { color: #9cdcfe; }
+        .code-preview .string { color: #ce9178; }
+        .code-preview .comment { color: #6a9955; }
+
+        /* ===== PRICING CARDS ===== */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 25px;
+            padding: 50px 40px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s;
+            position: relative;
+        }
+        .pricing-card.featured {
+            border: 2px solid #00ffff;
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(0, 255, 255, 0.2);
+        }
+        .pricing-card.featured::before {
+            content: 'BEST VALUE';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            color: #000;
+            padding: 8px 25px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 255, 255, 0.5);
+        }
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        .pricing-card .price {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            color: #00ffff;
+            margin: 20px 0;
+        }
+        .pricing-card .price span {
+            font-size: 1rem;
+            color: #888;
+        }
+        .pricing-card ul {
+            list-style: none;
+            margin: 30px 0;
+        }
+        .pricing-card ul li {
+            padding: 10px 0;
+            color: #aaa;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .pricing-card ul li i {
+            color: #00ff88;
+            margin-right: 10px;
+        }
+
+        /* ===== CERTIFICATE PREVIEW ===== */
+        .certificate-preview {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: 3px solid;
+            border-image: linear-gradient(45deg, #ffd700, #ff8c00) 1;
+            border-radius: 20px;
+            padding: 60px;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        .certificate-preview::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+            pointer-events: none;
+        }
+        .certificate-preview h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+        .certificate-preview p {
+            color: #ccc;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        .certificate-preview .seal {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            border-radius: 50%;
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #000;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animation Canvas -->
+    <div class="bg-animation">
+        <canvas id="bgCanvas"></canvas>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">&lt;RAMADHAN/&gt;</div>
+        <ul class="nav-links">
+            <li><a href="#home">Nyumbani</a></li>
+            <li><a href="#about">Kuhusu</a></li>
+            <li><a href="#curriculum">Mafunzo</a></li>
+            <li><a href="#instructors">Walimu</a></li>
+            <li><a href="#schedule">Ratiba</a></li>
+            <li><a href="#contact">Mawasiliano</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="glitch" data-text="RAMADHAN PROGRAMER">RAMADHAN <span>PROGRAMER</span></h1>
+            <p class="subtitle">Jifunze Uprogramu wa Tovuti kutoka kwa Mtaalam Bora Zaidi Zanzibar</p>
+            <p class="location">
+                <i class="fas fa-map-marker-alt"></i>
+                Shule ya Tumekuja, Zanzibar
+            </p>
+            <a href="#contact" class="cta-btn">Jiunge Sasa <i class="fas fa-rocket"></i></a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about fade-in" id="about">
+        <h2 class="section-title">Kuhusu Course Yetu</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p><strong>RAMADHAN PROGRAMER</strong> ni course bora zaidi ya uprogramu wa tovuti Zanzibar. Imetengenezwa kwa mwanafunzi anayetaka kujifunza kutoka kwa mtaalam mwenye uzoefu mkubwa katika ulimwengu wa teknolojia.</p>
+                <p>Course hii inakufundisha kila kitu unachohitaji kujua ili uweze kutengeza tovuti za kisasa zinazovutia na zinazofanya kazi vizuri. Kutoka misingi ya HTML hadi teknolojia za hivi karibuni za JavaScript.</p>
+                <p>Utaanza kama mwanzo kabisa na kufikia kiwango cha kitaalamu ambapo utaweza kutengeza tovuti zako mwenyewe au hata kupata ajira katika sekta ya teknolojia.</p>
+            </div>
+            <div class="about-stats">
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>12</h3>
+                    <p>Wiki za Mafunzo</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-book"></i>
+                    <h3>50+</h3>
+                    <p>Mada za Kujifunza</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <h3>4</h3>
+                    <p>Walimu Wataalamu</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-certificate"></i>
+                    <h3>100%</h3>
+                    <p>Certificate ya Kitaalamu</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum Section -->
+    <section id="curriculum">
+        <h2 class="section-title">Mafunzo Utayopata</h2>
+        <div class="curriculum-grid">
+            <div class="curriculum-card html-card fade-in">
+                <div class="icon"><i class="fab fa-html5"></i></div>
+                <h3>HTML5</h3>
+                <ul>
+                    <li>Misingi ya HTML na Tag za Msingi</li>
+                    <li>Structure ya Tovuti (Semantic HTML)</li>
+                    <li>Forms na Input Validation</li>
+                    <li>Multimedia (Audio, Video, Canvas)</li>
+                    <li>SEO Best Practices</li>
+                    <li>Accessibility (A11y)</li>
+                </ul>
+            </div>
+            <div class="curriculum-card css-card fade-in">
+                <div class="icon"><i class="fab fa-css3-alt"></i></div>
+                <h3>CSS3</h3>
+                <ul>
+                    <li>Selectors na Specificity</li>
+                    <li>Flexbox na Grid Layout</li>
+                    <li>Animations na Transitions</li>
+                    <li>Responsive Design (Mobile First)</li>
+                    <li>CSS Variables na Custom Properties</li>
+                    <li>Preprocessors (SASS/SCSS)</li>
+                </ul>
+            </div>
+            <div class="curriculum-card js-card fade-in">
+                <div class="icon"><i class="fab fa-js"></i></div>
+                <h3>JavaScript</h3>
+                <ul>
+                    <li>Variables, Data Types, Operators</li>
+                    <li>Functions na Arrow Functions</li>
+                    <li>DOM Manipulation</li>
+                    <li>Events na Event Listeners</li>
+                    <li>Async Programming (Promises, Async/Await)</li>
+                    <li>ES6+ Features</li>
+                </ul>
+            </div>
+            <div class="curriculum-card react-card fade-in">
+                <div class="icon"><i class="fab fa-react"></i></div>
+                <h3>React.js</h3>
+                <ul>
+                    <li>Components na JSX</li>
+                    <li>Props na State Management</li>
+                    <li>Hooks (useState, useEffect)</li>
+                    <li>React Router</li>
+                    <li>API Integration (Fetch/Axios)</li>
+                    <li>Deployment</li>
+                </ul>
+            </div>
+            <div class="curriculum-card git-card fade-in">
+                <div class="icon"><i class="fab fa-git-alt"></i></div>
+                <h3>Git & GitHub</h3>
+                <ul>
+                    <li>Version Control Basics</li>
+                    <li>Git Commands (add, commit, push, pull)</li>
+                    <li>Branching na Merging</li>
+                    <li>GitHub Repositories</li>
+                    <li>Collaboration (Pull Requests)</li>
+                    <li>GitHub Pages Deployment</li>
+                </ul>
+            </div>
+            <div class="curriculum-card responsive-card fade-in">
+                <div class="icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3>Responsive Design</h3>
+                <ul>
+                    <li>Media Queries</li>
+                    <li>Mobile-First Approach</li>
+                    <li>CSS Frameworks (Bootstrap, Tailwind)</li>
+                    <li>Performance Optimization</li>
+                    <li>Cross-Browser Testing</li>
+                    <li>PWA Basics</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instructors Section -->
+    <section id="instructors">
+        <h2 class="section-title">Walimu Wataalamu Wetu</h2>
+        <div class="instructors-grid">
+            <!-- Ammar Haji -->
+            <div class="instructor-card ammar fade-in">
+                <div class="instructor-img">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="instructor-info">
+                    <h3>Ammar Haji</h3>
+                    <span class="role">Mwalimu Mkuu wa HTML & Web Fundamentals</span>
+                    <p>Ammar ni mtaalam mwenye uzoefu wa miaka mingi katika ulimwengu wa uprogramu wa tovuti. Anajulikana kwa uwezo wake wa kufundisha misingi ya HTML kwa njia rahisi na ya kuvutia. Anawezesha wanafunzi kuelewa structure ya tovuti na semantic HTML kwa ufasaha mkubwa.</p>
+                    <div class="instructor-skills">
+                        <span class="skill-tag">HTML5</span>
+                        <span class="skill-tag">Semantic Web</span>
+                        <span class="skill-tag">SEO</span>
+                        <span class="skill-tag">Accessibility</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arkam Hassan -->
+            <div class="instructor-card arkam fade-in">
+                <div class="instructor-img">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+                <div class="instructor-info">
+                    <h3>Arkam Hassan</h3>
+                    <span class="role">Mwalimu wa CSS & UI/UX Design</span>
+                    <p>Arkam ni mtaalam wa ubunifu wa interface na user experience. Anajua jinsi ya kutengeza tovuti zinazovutia na zenye muonekano wa kisasa. Anafundisha CSS3, animations, responsive design, na mbinu za kufanya tovuti kuwa nzuri kwa macho.</p>
+                    <div class="instructor-skills">
+                        <span class="skill-tag">CSS3</span>
+                        <span class="skill-tag">Flexbox</span>
+                        <span class="skill-tag">Grid</span>
+                        <span class="skill-tag">Animations</span>
+                        <span class="skill-tag">UI/UX</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Khamis Ali -->
+            <div class="instructor-card khamis fade-in">
+                <div class="instructor-img">
+                    <i class="fas fa-code"></i>
+                </div>
+                <div class="instructor-info">
+                    <h3>Khamis Ali</h3>
+                    <span class="role">Mwalimu wa JavaScript & Programming Logic</span>
+                    <p>Khamis ni mtaalam wa JavaScript mwenye uwezo mkubwa wa kufundisha logic ya programming. Anawezesha wanafunzi kuelewa algorithms, data structures, na jinsi ya kutumia JavaScript kuongeza uwezo wa tovuti. Anajulikana kwa mbinu zake za kufundisha zinazofanya programming kuwa rahisi.</p>
+                    <div class="instructor-skills">
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">ES6+</span>
+                        <span class="skill-tag">DOM</span>
+                        <span class="skill-tag">APIs</span>
+                        <span class="skill-tag">Algorithms</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Omar Hamza -->
+            <div class="instructor-card omar fade-in">
+                <div class="instructor-img">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <div class="instructor-info">
+                    <h3>Omar Hamza</h3>
+                    <span class="role">Mwalimu wa React.js & Full-Stack Basics</span>
+                    <p>Omar ni mtaalam wa React.js na mbinu za hivi karibuni za uprogramu wa tovuti. Anafundisha wanafunzi jinsi ya kutengeza maombi ya wavuti yanayofanya kazi kwa ufanisi, kutumia state management, na kuintegrate na APIs. Pia anafundisha Git na GitHub kwa usimamizi wa miradi.</p>
+                    <div class="instructor-skills">
+                        <span class="skill-tag">React.js</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">GitHub</span>
+                        <span class="skill-tag">Deployment</span>
+                        <span class="skill-tag">Project Management</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Timeline -->
+    <section id="schedule">
+        <h2 class="section-title">Ratiba ya Mafunzo</h2>
+        <div class="timeline">
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-week">Wiki 1-2</div>
+                    <h4>Misingi ya HTML</h4>
+                    <p>Kujifunza tag za msingi, structure ya tovuti, forms, na semantic HTML. Mwalimu: <strong>Ammar Haji</strong></p>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-week">Wiki 3-4</div>
+                    <h4>CSS na Styling</h4>
+                    <p>Selectors, colors, fonts, box model, flexbox, na grid layout. Mwalimu: <strong>Arkam Hassan</strong></p>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-week">Wiki 5-6</div>
+                    <h4>Responsive Design</h4>
+                    <p>Media queries, mobile-first approach, na kutengeza tovuti zinazofanya kazi kwenye vifaa vyote. Mwalimu: <strong>Arkam Hassan</strong></p>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-week">Wiki 7-8</div>
+                    <h4>JavaScript Basics</h4>
+                    <p>Variables, functions, loops, DOM manipulation, na events. Mwalimu: <strong>Khamis Ali</strong></p>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-week">Wiki 9-10</div>
+                    <h4>Advanced JavaScript</h4>
+                    <p>ES6+ features, async programming, APIs, na error handling. Mwalimu: <strong>Khamis Ali</strong></p>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-week">Wiki 11</div>
+                    <h4>React.js Introduction</h4>
+                    <p>Components, JSX, props, state, na hooks. Mwalimu: <strong>Omar Hamza</strong></p>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-week">Wiki 12</div>
+                    <h4>Project & Deployment</h4>
+                    <p>Kutengeza mradi wa mwisho, Git/GitHub, na ku-deploy tovuti yako. Mwalimu: <strong>Omar Hamza</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section>
+        <h2 class="section-title">Kwanini Uchague Sisi?</h2>
+        <div class="features-grid">
+            <div class="feature-box fade-in">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <h4>Mafunzo ya Moja kwa Moja</h4>
+                <p>Class zetu ni za moja kwa moja na wanafunzi wachache ili kuhakikisha kila mtu anapata msaada.</p>
+            </div>
+            <div class="feature-box fade-in">
+                <i class="fas fa-project-diagram"></i>
+                <h4>Miradi ya Kweli</h4>
+                <p>Utatengeza tovuti za kweli ambazo unaweza kuonyesha kwenye portfolio yako.</p>
+            </div>
+            <div class="feature-box fade-in">
+                <i class="fas fa-certificate"></i>
+                <h4>Certificate ya Kitaalamu</h4>
+                <p>Pata certificate baada ya kumaliza course ambayo itakusaidia kupata ajira.</p>
+            </div>
+            <div class="feature-box fade-in">
+                <i class="fas fa-users"></i>
+                <h4>Community Support</h4>
+                <p>Jiunge na community ya wanafunzi na walimu kwa ajili ya kusaidiana.</p>
+            </div>
+            <div class="feature-box fade-in">
+                <i class="fas fa-infinity"></i>
+                <h4>Access ya Maisha</h4>
+                <p>Pata access ya maisha ya materials na recordings za mafunzo.</p>
+            </div>
+            <div class="feature-box fade-in">
+                <i class="fas fa-briefcase"></i>
+                <h4>Usaidizi wa Kazi</h4>
+                <p>Tunasaidia wanafunzi kupata ajira na kuandaa CV zao baada ya course.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificate Preview -->
+    <section>
+        <h2 class="section-title">Certificate Utakayopata</h2>
+        <div class="certificate-preview fade-in">
+            <div class="seal"><i class="fas fa-award"></i></div>
+            <h3>CERTIFICATE OF COMPLETION</h3>
+            <p>Hii inathibitisha kwamba <strong>[Jina lako]</strong> amemaliza mafunzo ya <strong>RAMADHAN PROGRAMER</strong> kwa ufanisi mkubwa na sasa ana uwezo wa kutengeza tovuti za kisasa kwa kutumia HTML, CSS, JavaScript, na React.js.</p>
+            <p style="margin-top: 20px; color: #ffd700; font-weight: 700;">Shule ya Tumekuja, Zanzibar</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <h2 class="section-title">Wasiliana Nasi</h2>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Taarifa za Mawasiliano</h3>
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <div>
+                        <div class="label">WhatsApp</div>
+                        <div class="value">0614909458</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-instagram"></i>
+                    <div>
+                        <div class="label">Instagram</div>
+                        <div class="value">@itz._prim3</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <div class="label">Mahali</div>
+                        <div class="value">Shule ya Tumekuja, Zanzibar</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-user"></i>
+                    <div>
+                        <div class="label">Mratibu wa Course</div>
+                        <div class="value">Ramadhan</div>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Asante! Ujumbe wako umetumwa kwa Ramadhan.');">
+                <input type="text" placeholder="Jina lako" required>
+                <input type="email" placeholder="Barua pepe" required>
+                <input type="tel" placeholder="Namba ya Simu">
+                <select required>
+                    <option value="">Chagua Mada Unayohitaji</option>
+                    <option>HTML & CSS Basics</option>
+                    <option>JavaScript</option>
+                    <option>React.js</option>
+                    <option>Full Course</option>
+                </select>
+                <textarea rows="4" placeholder="Ujumbe wako..."></textarea>
+                <button type="submit">Tuma Ujumbe <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>&lt;RAMADHAN/&gt; PROGRAMER</h3>
+                <p>Jifunze uprogramu wa tovuti kutoka kwa mtaalam bora Zanzibar. Course yetu inakufundisha kila kitu unachohitaji kuwa developer bora.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Course</h4>
+                <ul>
+                    <li><a href="#curriculum">HTML & CSS</a></li>
+                    <li><a href="#curriculum">JavaScript</a></li>
+                    <li><a href="#curriculum">React.js</a></li>
+                    <li><a href="#curriculum">Git & GitHub</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Walimu</h4>
+                <ul>
+                    <li><a href="#instructors">Ammar Haji</a></li>
+                    <li><a href="#instructors">Arkam Hassan</a></li>
+                    <li><a href="#instructors">Khamis Ali</a></li>
+                    <li><a href="#instructors">Omar Hamza</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Msaada</h4>
+                <ul>
+                    <li><a href="#contact">Mawasiliano</a></li>
+                    <li><a href="#about">Kuhusu Sisi</a></li>
+                    <li><a href="#schedule">Ratiba</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 RAMADHAN PROGRAMER. Shule ya Tumekuja, Zanzibar. Imetengenezwa na Ramadhan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== CANVAS PARTICLE ANIMATION =====
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        const particleCount = 100;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.color = Math.random() > 0.5 ? '#00ffff' : '#ff00ff';
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        function initParticles() {
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                for (let j = i; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < 100) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = 'rgba(0, 255, 255, 0.1)';
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // ===== SCROLL ANIMATIONS =====
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        fadeElements.forEach(el => observer.observe(el));
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // ===== TYPING EFFECT =====
+        const typingText = document.querySelector('.hero-content .subtitle');
+        const originalText = typingText.textContent;
+        typingText.textContent = '';
+        let charIndex = 0;
+        function typeWriter() {
+            if (charIndex < originalText.length) {
+                typingText.textContent += originalText.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+        setTimeout(typeWriter, 1000);
+
+        // ===== COUNTER ANIMATION =====
+        const counters = document.querySelectorAll('.stat-card h3');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.textContent);
+                    let count = 0;
+                    const increment = target / 50;
+                    const updateCount = () => {
+                        count += increment;
+                        if (count < target) {
+                            entry.target.textContent = Math.ceil(count);
+                            setTimeout(updateCount, 30);
+                        } else {
+                            entry.target.textContent = target;
+                        }
+                    };
+                    updateCount();
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        });
+        counters.forEach(counter => counterObserver.observe(counter));
+    </script>
+</body>
+</html>'''
+
+# Save the file
+with open('/mnt/agents/output/ramadhan_programer.html', 'w', encoding='utf-8') as f:
+    f.write(html_code)
+
+print("File saved successfully!")
+print(f"Total lines: {len(html_code.splitlines())}")
+print(f"Total characters: {len(html_code)}")
